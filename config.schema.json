@@ -1,0 +1,105 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "latitude": {
+        "type": "number",
+        "title": "Latitude (override)",
+        "minimum": -90,
+        "maximum": 90,
+        "placeholder": "Leave empty to use the hub's location",
+        "description": "Only set this to override the hub's own position. Normally the hub injects its coordinates automatically — nothing to enter here."
+      },
+      "longitude": {
+        "type": "number",
+        "title": "Longitude (override)",
+        "minimum": -180,
+        "maximum": 180,
+        "placeholder": "Leave empty to use the hub's location",
+        "description": "Only set this to override the hub's own position."
+      },
+      "max_kelvin": {
+        "type": "integer",
+        "title": "Midday colour (K)",
+        "default": 5000,
+        "minimum": 2000,
+        "maximum": 10000,
+        "description": "Colour temperature at the brightest point of the day."
+      },
+      "min_kelvin": {
+        "type": "integer",
+        "title": "Evening colour (K)",
+        "default": 2700,
+        "minimum": 1000,
+        "maximum": 6000,
+        "description": "Colour temperature at night. 2700 K is the warmest most bulbs (including Tuya) can actually reach."
+      },
+      "min_brightness": {
+        "type": "integer",
+        "title": "Night brightness (%)",
+        "default": 20,
+        "minimum": 0,
+        "maximum": 100,
+        "description": "How dim lights go at night."
+      },
+      "max_brightness": {
+        "type": "integer",
+        "title": "Daytime brightness (%)",
+        "default": 100,
+        "minimum": 10,
+        "maximum": 100,
+        "description": "The ceiling during the day. Lower it (70–85%) if full brightness feels like overkill in daylight."
+      },
+      "rooms": {
+        "type": "string",
+        "title": "Rooms to adapt",
+        "placeholder": "Living room, Kitchen",
+        "description": "Leave empty to adapt every light. Names must match the rooms set in the app."
+      },
+      "interval_seconds": {
+        "type": "integer",
+        "title": "Evaluation interval (seconds)",
+        "default": 60,
+        "minimum": 10,
+        "maximum": 600,
+        "advanced": true
+      },
+      "override_until_sunrise": {
+        "type": "boolean",
+        "title": "Manual change lasts until sunrise",
+        "default": true,
+        "description": "A light someone dims or brightens by hand is left alone for the whole night. Turn off to use the fixed pause below."
+      },
+      "override_minutes": {
+        "type": "integer",
+        "title": "Pause after manual change (minutes)",
+        "default": 30,
+        "minimum": 0,
+        "maximum": 480,
+        "advanced": true,
+        "description": "Fallback pause when 'until sunrise' is off: how long a hand-adjusted light is left alone."
+      },
+      "bedtime": {
+        "type": "string",
+        "title": "Pre-sleep dimming starts at",
+        "placeholder": "22:30",
+        "description": "Optional local time (HH:MM) when lights step down to the deeper night level. Leave empty to follow the sun only. Set the timezone below so the time is interpreted correctly."
+      },
+      "bedtime_brightness": {
+        "type": "integer",
+        "title": "Pre-sleep brightness (%)",
+        "default": 15,
+        "minimum": 0,
+        "maximum": 100,
+        "description": "Brightness held from bedtime until sunrise, unless someone changes the light by hand."
+      },
+      "timezone": {
+        "type": "string",
+        "title": "Timezone (IANA)",
+        "placeholder": "Europe/Rome",
+        "advanced": true,
+        "description": "Only needed for a bedtime: the hub often runs in UTC, so enter your zone (e.g. Europe/Rome) to make HH:MM local."
+      }
+    }
+  }
+}

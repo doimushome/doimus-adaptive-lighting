@@ -1,0 +1,25 @@
+{
+  "name": "doimus-adaptive-lighting",
+  "version": "0.1.0",
+  "description": "Adaptive lighting orchestrator for Doimus — circadian brightness and colour temperature across every light on the hub",
+  "license": "MIT",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "permissions": [
+      "devices:read",
+      "devices:write",
+      "devices:virtual"
+    ],
+    "test_action": "testConfig"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-adaptive-lighting.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-adaptive-lighting/issues",
+  "homepage": "https://github.com/doimushome/doimus-adaptive-lighting#readme"
+}
