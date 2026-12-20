@@ -405,7 +405,7 @@ function evaluate(state) {
       type: "sensor",
       capabilities: ["on"],
       state: cardState,
-      metadata: { virtual: true, kind: "intelligence", subtitle },
+      metadata: { virtual: true, kind: "intelligence", icon: "light", subtitle },
     });
   }
 }
@@ -612,7 +612,7 @@ function start(config, api) {
     type: "sensor",
     capabilities: ["on"],
     state: { on: located && saved.enabled, color_temp: cfg.maxKelvin, brightness: cfg.maxBrightness, sun_altitude: 0, lights_adapting: 0, lights_unresponsive: 0, pre_sleep: false },
-    metadata: { virtual: true, kind: "intelligence", subtitle: located ? undefined : "No location set" },
+    metadata: { virtual: true, kind: "intelligence", icon: "light", subtitle: located ? undefined : "No location set" },
   });
 
   disposers.push(
