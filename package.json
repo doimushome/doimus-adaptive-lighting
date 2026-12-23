@@ -1,6 +1,6 @@
 {
   "name": "doimus-adaptive-lighting",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Adaptive lighting orchestrator for Doimus — circadian brightness and colour temperature across every light on the hub",
   "license": "MIT",
   "main": "index.js",
