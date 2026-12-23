@@ -250,6 +250,26 @@ describe("the curve", () => {
     plugin.stop();
   });
 
+  test("an offline light is skipped instead of retried", async () => {
+    plugin.__setSun(fixedSun(-20));
+    const offline = tunable("bulb-3", "Bedroom", { on: true, online: false });
+    const h = makeHarness({ devices: [offline] });
+    plugin.start(BASE_CONFIG, h.api);
+    await h.boot();
+    assert.strictEqual(h.forLight("bulb-3").length, 0, "offline light untouched");
+
+    h.emit({
+      deviceId: "bulb-3",
+      sourcePluginId: "zigbee",
+      type: "light",
+      capabilities: offline.capabilities,
+      state: { online: true },
+    });
+    await plugin.__tick();
+    assert.deepStrictEqual(sorted(h.forLight("bulb-3")), NIGHT_CMDS);
+    plugin.stop();
+  });
+
   test("lights that are off are never woken, and adopt the curve when switched on", async () => {
     plugin.__setSun(fixedSun(-20));
     const off = tunable("bulb-2", "Bedroom", { on: false });

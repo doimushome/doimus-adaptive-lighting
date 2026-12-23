@@ -232,6 +232,7 @@ function noteMirror(state, id) {
 function isAdaptable(entry, cfg) {
   if (entry.type !== "light") return false;
   if (!entry.values.on) return false; // never wake a light that is off
+  if (entry.values.online === false) return false; // unreachable: retrying just logs failures
   if (cfg.rooms.length > 0 && !cfg.rooms.includes(entry.room)) return false;
   return true;
 }
