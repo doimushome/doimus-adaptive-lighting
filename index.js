@@ -400,15 +400,19 @@ function evaluate(state) {
               : "Following the sun — no lights are on";
   if (subtitle !== state.subtitle) {
     state.subtitle = subtitle;
-    state.api.registerDevice({
-      id: STATUS_ID,
-      name: "Adaptive Lighting",
-      type: "sensor",
-      capabilities: ["on"],
-      state: cardState,
-      metadata: { virtual: true, kind: "intelligence", icon: "light", subtitle },
-    });
+    state.api.registerDevice(statusDevice(cardState, subtitle));
   }
+}
+
+function statusDevice(statePatch, subtitle) {
+  return {
+    id: STATUS_ID,
+    name: "Adaptive Lighting",
+    type: "sensor",
+    capabilities: ["on"],
+    state: statePatch,
+    metadata: { virtual: true, kind: "intelligence", icon: "light", subtitle },
+  };
 }
 
 // ── Event handling ───────────────────────────────────────────────────────────
@@ -535,9 +539,7 @@ function readConfig(raw) {
       : v === true || v === "true" || v === 1 || v === "1";
   const text = (v, dflt) => (v === undefined || v === null ? dflt : String(v).trim());
   const bedtime = /^(\d{1,2}):(\d{2})$/.exec(text(raw.bedtime, ""));
-  const bedtimeMinutes = bedtime &&
-    Number(bedtime[1]) >= 0 && Number(bedtime[1]) < 24 &&
-    Number(bedtime[2]) >= 0 && Number(bedtime[2]) < 60
+  const bedtimeMinutes = bedtime && Number(bedtime[1]) < 24 && Number(bedtime[2]) < 60
     ? Number(bedtime[1]) * 60 + Number(bedtime[2])
     : null;
   // Position resolution: explicit per-plugin override wins, otherwise the
@@ -579,9 +581,6 @@ function readConfig(raw) {
 }
 
 const disposers = [];
-const disposeAll = () => {
-  while (disposers.length) disposers.pop()();
-};
 
 function start(config, api) {
   log = (level, msg) => api.log(level, `[Adaptive Lighting] ${msg}`);
@@ -607,14 +606,10 @@ function start(config, api) {
   // switch — commands to a plugin-owned device route back to our onCommand.
   // Without a location nothing is evaluated, so the card must not claim the
   // switch is working.
-  api.registerDevice({
-    id: STATUS_ID,
-    name: "Adaptive Lighting",
-    type: "sensor",
-    capabilities: ["on"],
-    state: { on: located && saved.enabled, color_temp: cfg.maxKelvin, brightness: cfg.maxBrightness, sun_altitude: 0, lights_adapting: 0, lights_unresponsive: 0, pre_sleep: false },
-    metadata: { virtual: true, kind: "intelligence", icon: "light", subtitle: located ? undefined : "No location set" },
-  });
+  api.registerDevice(statusDevice(
+    { on: located && saved.enabled, color_temp: cfg.maxKelvin, brightness: cfg.maxBrightness, sun_altitude: 0, lights_adapting: 0, lights_unresponsive: 0, pre_sleep: false },
+    located ? undefined : "No location set",
+  ));
 
   disposers.push(
     api.onCommand(async (id, key, value) => {
@@ -692,7 +687,7 @@ function stop() {
     if (active.timer) clearTimeout(active.timer);
     active = null;
   }
-  disposeAll();
+  while (disposers.length) disposers.pop()();
   log = null;
 }
 
